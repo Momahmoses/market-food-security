@@ -1,0 +1,38 @@
+project: Market Price Volatility & Food Security Dashboard
+targets:
+  - Northern Nigeria
+  - Sahel Region
+  - Horn of Africa
+
+data:
+  market_locations: "data/raw/market_locations.csv"
+  commodity_prices: "data/raw/commodity_prices.csv"
+  conflict_zones: "data/raw/conflict_events.csv"
+  drought_index: "data/raw/drought_index.csv"
+  shapefile: "data/raw/africa_boundaries.shp"
+
+model:
+  algorithm: XGBoostClassifier
+  n_estimators: 300
+  max_depth: 7
+  learning_rate: 0.05
+  test_size: 0.2
+  random_state: 42
+
+thresholds:
+  crisis: 0.75
+  stress: 0.45
+  stable: 0.0
+
+commodities:
+  - maize
+  - sorghum
+  - millet
+  - beans
+  - rice
+
+output:
+  risk_map: "outputs/food_security_map.html"
+  model_path: "models/food_security_model.pkl"
+  report: "outputs/food_security_report.csv"
+  price_chart: "outputs/price_trends.png"
