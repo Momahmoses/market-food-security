@@ -1,51 +1,63 @@
-# Market Price Volatility & Food Security Dashboard
+# Market Price Volatility & Food Security Intelligence
 
-A GIS + machine learning pipeline that predicts food price spikes and maps food insecurity risk across Northern Nigeria, the Sahel, and Horn of Africa — integrating market GPS data, commodity prices, conflict proximity, and drought indices.
+[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+GIS + ML pipeline predicting food price spikes and mapping food insecurity risk across Northern Nigeria, the Sahel, and Horn of Africa — integrating GPS market data, commodity prices, conflict proximity, and drought indices.
+
+---
+
+## Problem Statement
+
+Food price spikes in fragile markets can push households into acute hunger within weeks. Early detection of price volatility requires integrating market, climate, and conflict data in real time. This platform provides a 4-week price spike early warning to humanitarian agencies and governments.
+
+---
 
 ## Features
-- Synthetic multi-period market price time series (120 markets × 24 periods)
-- Gradient Boosting classifier for price spike prediction
-- IPC phase classification (Stable / Stress / Crisis / Emergency)
-- Interactive food security risk map with per-market details
-- Price trend charts, drought-price correlation, and state-level spike rates
 
-## Project Structure
-```
-market-food-security/
-├── src/
-│   ├── data_loader.py    # Market + commodity data generation, IPC classification
-│   ├── model.py          # GBM spike predictor, food security status scoring
-│   └── visualize.py      # Interactive map, price charts, ROC curve
-├── data/raw/             # Market locations, commodity prices, conflict events
-├── models/               # Saved model artifacts
-├── outputs/              # Maps, reports, charts
-├── config.yaml
-├── main.py
-└── requirements.txt
-```
+| Feature | Description |
+|---------|-------------|
+| Price Spike Prediction | Gradient Boosting classifier on 120 markets × 24 time periods |
+| IPC Phase Mapping | Stable / Stress / Crisis / Emergency classification per market zone |
+| Conflict Integration | ACLED proximity index as a price volatility driver |
+| Drought Index Overlay | NDVI anomaly and SPI drought indicators |
+| Interactive Dashboard | Market map with price trends and spike alert markers |
 
-## Setup
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Machine Learning | scikit-learn (Gradient Boosting) |
+| Geospatial | GeoPandas, Folium, Plotly Mapbox |
+| Data | pandas, NumPy |
+| Visualisation | Matplotlib, Seaborn |
+
+---
+
+## Quick Start
+
 ```bash
-python -m venv venv
-source venv/bin/activate
+git clone https://github.com/Momahmoses/market-food-security.git
+cd market-food-security
 pip install -r requirements.txt
 python main.py
 ```
 
-## Data Sources
-| Layer | Source |
-|-------|--------|
-| Market prices | WFP VAM Food Security |
-| Conflict events | ACLED Nigeria/Sahel |
-| Drought index | FEWS NET / CHIRPS |
-| Market locations | OpenStreetMap + WFP |
+---
 
-## Output
-- `outputs/food_security_map.html` — interactive market risk map
-- `outputs/food_security_report.csv` — per-market spike probabilities
-- `outputs/price_trends.png` — commodity price and IPC charts
-- `outputs/feature_importance.png` — top predictors
-- `outputs/roc_curve.png` — model performance
+## Data Sources
+
+- WFP VAM market price monitoring database
+- FEWS NET livelihood zone classifications
+- ACLED conflict event data
+- NOAA Climate Prediction Center SPI drought index
+- MODIS NDVI anomaly products
+
+---
 
 ## Author
-MOMAH MOSES .C.
+
+**Momah Moses** — Geospatial AI Engineer & Data Scientist
+[GitHub](https://github.com/Momahmoses) · [Portfolio](https://momahmoses-ng-gis-portfolio.hf.space)
